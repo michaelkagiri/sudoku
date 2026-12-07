@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+/* Light is the default; dark applies when the system is dark (unless forced light) or when forced dark. */
+:root {
+  color-scheme: light dark;
+  --paper:#e6ebf1; --card:#ffffff; --ink:#12203a; --mute:#5b6b85; --line:#c3cddb; --thick:#12203a;
+  --peer:#eef2f8; --same:#cfd6ff; --sel:#aab4ff; --user:#2f3fd0; --bad:#c62828; --badbg:#fde4e4;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper:#0e1322; --card:#161d33; --ink:#e6ebf7; --mute:#8f9bb5; --line:#2c3652; --thick:#8f9bb5;
+  --peer:#1d2644; --same:#34408a; --sel:#4552c9; --user:#9db0ff; --bad:#ff8a8a; --badbg:#4a1f2a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper:#0e1322; --card:#161d33; --ink:#e6ebf7; --mute:#8f9bb5; --line:#2c3652; --thick:#8f9bb5;
+    --peer:#1d2644; --same:#34408a; --sel:#4552c9; --user:#9db0ff; --bad:#ff8a8a; --badbg:#4a1f2a;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-thick: var(--thick);
+  --color-peer: var(--peer);
+  --color-same: var(--same);
+  --color-sel: var(--sel);
+  --color-user: var(--user);
+  --color-bad: var(--bad);
+  --color-badbg: var(--badbg);
+}
+
+@layer base {
+  body { @apply bg-paper font-sans text-ink select-none touch-manipulation; -webkit-tap-highlight-color: transparent; }
+  button { @apply cursor-pointer; }
+  input { @apply select-text; }
+  button:focus-visible { outline: 3px solid var(--user); outline-offset: -3px; }
+}
